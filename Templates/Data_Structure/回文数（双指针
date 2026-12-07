@@ -1,0 +1,38 @@
+字符串对比法来判断是否为回文数
+核心是把数字转换成字符串，然后用双指针法来从两头往中间对比
+#include<bits/stdc++.h>
+using namespace std;
+bool ishuiwen(long long x)
+{
+	if(x<0)return false;
+	string s=to_string(x);
+	int left=0;
+	int right=s.length()-1;
+	while(left<right)
+	{
+		if(s[left]!=s[right])
+		{
+			return false;
+		}
+		left++;
+		right--;
+	}
+	return true;
+}
+int main()
+{
+	long long x;
+	cin>>x;
+	if(ishuiwen(x))
+	{
+		cout<<"YES"<<endl;
+	}
+	else
+	{
+		cout<<"NO"<<endl; 
+	}
+	return 0;
+}
+
+补充
+int right=s.length()-1;“因为字符串和数组的下标是从0开始数起的，所以要减一”
