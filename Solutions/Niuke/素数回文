@@ -1,0 +1,70 @@
+现在给出一个素数，这个素数满足两点：
+
+1、  只由1-9组成，并且每个数只出现一次，如13,23,1289。
+
+2、  位数从高到低为递减或递增，如2459，87631。
+
+请你判断一下，这个素数的回文数是否为素数（13的回文数是131,127的回文数是12721）。
+   输出描述：输出一行字符串，如果t的回文数仍是素数，则输出“prime”，否则输出"noprime"。
+   输入案例：13     输出案例：prime
+
+   代码
+#include<bits/stdc++.h>
+using namespace std;
+bool issushu(long long n)
+  {
+      if(n<=1)return false;
+      if(n==2)return false;
+      if(n%2==0)return false;
+      for(long long i=3;i<=n/i;i+=2)
+      {
+          if(n%i==0){
+              return false;
+              
+          }
+      }
+      return true;
+  }
+int main()
+{
+    long long t;
+    cin>>t;
+    string s=to_string(t);
+    string p=s;
+    for(int i=s.length()-2;i>=0;i--)
+    {
+        p+=s[i];
+    }
+    long long pal_t=stoll(p);
+    if(issushu(pal_t))
+    {
+        cout<<"prime"<<endl;
+    }
+    else
+    {
+        cout<<"noprime"<<endl;
+    }
+    return 0;
+}   
+
+
+
+关于这段代码中的重点以及特殊写法
+string s=to_string(t);“将t这个定义变成字符串”
+#include<bits/stdc++.h>
+using namespace std;
+bool issushu(long long n)
+  {
+      if(n<=1)return false;
+      if(n==2)return false;
+      if(n%2==0)return false;
+      for(long long i=3;i<=n/i;i+=2)
+      {
+          if(n%i==0){
+              return false;
+              
+          }
+      }
+      return true;
+  }     补充说明：对于判断是否为素数这个条件可以拿来复用 以及写在int mian外是为了代码简洁好看  结构清晰
+long long pal_t=stoll(p);“将这个字符串转变成long long类型的整数”
