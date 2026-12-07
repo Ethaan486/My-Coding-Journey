@@ -1,0 +1,26 @@
+可以用来判断是否为回文数
+这个版本用了c++中自带的字符串反转（取巧方法；
+#include<bits/stdc++.h>
+using namespace std;
+bool ishuiwen(long long x)
+{
+  if(x<0)return false;
+    string s=to_string(x);
+    string fzs=s;
+    reverse(fzs.begin(),fzs.end());
+    return s==fzs;
+}
+int main()
+{
+	int a;
+    cin>>a;
+	if(ishuiwen(a))
+	{
+		cout<<"YES"<<endl;
+	} 
+	else
+	{
+		cout<<"NO"<<endl;
+	}
+	return 0;
+}
