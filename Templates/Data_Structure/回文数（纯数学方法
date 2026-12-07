@@ -1,0 +1,32 @@
+数学反转法
+纯粹利用数学计算把整个数字倒过来，看看和原来数字是否相等；
+#include<bits/stdc++.h>
+using namespace std;
+bool sihuiwen(long long x)
+{
+	if(x<0)return false;
+	if(x!=0&&x%10==0)return false;
+	long long ksx=x;
+	long long fzx=0;
+	while(x>0)
+	{
+		int zhshu=x%10;
+		fzx=fzx*10+zhshu;
+		x/=10;
+	}
+	return ksx==fzx;
+}
+int main()
+{
+	long long x;
+	cin>>x;
+	if(sihuiwen(x))
+	{
+		cout<<"YES"<<endl;
+	}
+	else
+	{
+		cout<<"NO"<<endl;
+	}
+	return 0;
+}
