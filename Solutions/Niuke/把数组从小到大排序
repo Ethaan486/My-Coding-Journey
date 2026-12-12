@@ -1,0 +1,35 @@
+自从ZZZZone吃完糖果后，他开始改吃巧克力了，他每天想吃n个巧克力增在甜蜜值，他决定早上吃K个巧克力，晚上吃n - K个巧克力，每个巧克力在早上吃和在晚上吃的甜蜜值是不一样的，他想让自己得到的甜蜜值最大，并想知道最大是多少。
+请你编程帮助他
+输入案例： 2 1     输出案例：11
+          3 6
+          2 8
+#include<bits/stdc++.h>
+using namespace std;
+int main()
+{
+  int n,k;
+    cin>>n>>k;
+    vector<int>a(n),b(n);
+    long long A=0;
+    for(int i=0;i<n;i++)
+    {
+        cin>>a[i];
+    }
+    vector<int>cha(n);
+    for(int i=0;i<n;i++)
+    {
+        cin>>b[i];
+        A+=b[i];
+        cha[i]=a[i]-b[i];
+    }
+    sort(cha.rbegin(),cha.rend());
+    for(int i=0;i<k;i++)
+    {
+        A+=cha[i];
+    }
+    cout<<A<<endl;
+    return 0;
+}
+其中运用了sort函数进行排序；sort（cha.rbegin(),cha.rend())这个代码的作用是对数组中的数进行从小到大的排序；
+再题目中的数学逻辑进行讲解：先假设全是晚上吃，所以A+=b[i];然后把早晚的甜度差算出来，如果甜度差是正数就说明这一天早上吃比较好，是负数就说明这一天晚上吃比较好；
+然后排序把差值最大的找出来，就说明这几天白天吃最赚。然后A+=cha[i],即A=A+a[i]-b[i];因为之前A已经是假设全晚上吃的和了，所以直接减去差就可以把那天晚上的值减去，同时把那天早上的值加上。
